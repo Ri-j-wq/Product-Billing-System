@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Chuha_Billing System</title>
+    <script>
+
+function Bill(){
+   
+    var product=document.getElementById("p").value;
+    var price=Number(document.getElementById("pc").value);
+    var quantity=Number(document.getElementById("q").value);
+    var discount=Number(document.getElementById("d").value);
+
+    var gross_amt=price*quantity;
+    var dis=gross_amt*discount/100;
+    var netamt=gross_amt-dis;
+
+    if(product==""){
+        window.alert("Product Name is missing");
+    }
+    if(price==""){
+        window.alert("Price is Missing");
+    }
+    if(quantity==""){
+        window.alert("Quamtity is Missing");
+    }
+    if(discount==""){
+        window.alert("Discount is missing");
+    }
+  document.getElementById("display").innerHTML=netamt;
+}
+    </script>
+
+    <style>
+     
+     body{
+        margin: auto;
+        border: 10px solid black;
+        padding: 100px;
+        text-align: left;
+        background-color: rgb(200, 255, 0);
+     }
+     #container{
+        border: solid black;
+        padding: 30px;
+        height: 300px;
+        width: 400px;
+        background-color: skyblue;
+     }
+     
+    </style>
+</head>
+<body>
+    <h1>Product Billing System : </h1>
+    <p> Powered by @ Chuha Type_Writer.com</p>
+    <img src="typewriter-type-fast.gif"   height="300px" width="400px" align="right" >
+     <div id="container">
+    <label>Product : </label>
+    <input type="text" id="p"><br><br>
+    <label>Price of 1 Unit : </label>
+    <input type="number" id="pc"><br><br>
+    <label>Quantity of Product Buy : </label>
+    <input type="number" id="q"><br><br>
+    <label>Discount Percentage rate : </label>
+    <input type="number" id="d"><br><br>
+    
+    <button onclick="Bill()">Show NetAmount</button> <br><br>
+    <h1 id="display"></h1>
+    </div>
+
+</body>
+</html>
